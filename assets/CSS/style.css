@@ -1044,6 +1044,212 @@ textarea.form-control {
     100% { transform: rotate(360deg); }
 }
 
+/* Message sending animation styles */
+.submit-btn.sending {
+    background: linear-gradient(135deg, #00ffff, #0080ff);
+    cursor: not-allowed;
+    pointer-events: none;
+}
+
+.submit-btn.sending .btn-text {
+    opacity: 0;
+    transform: translateY(-10px);
+}
+
+.submit-btn.sending .btn-icon {
+    transform: translateX(0);
+}
+
+/* Sending animation container */
+.sending-animation {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.submit-btn.sending .sending-animation {
+    opacity: 1;
+}
+
+/* Sending dots animation */
+.sending-dots {
+    display: flex;
+    gap: 4px;
+}
+
+.sending-dot {
+    width: 6px;
+    height: 6px;
+    background-color: white;
+    border-radius: 50%;
+    animation: sendingPulse 1.4s infinite ease-in-out;
+}
+
+.sending-dot:nth-child(1) {
+    animation-delay: 0s;
+}
+
+.sending-dot:nth-child(2) {
+    animation-delay: 0.2s;
+}
+
+.sending-dot:nth-child(3) {
+    animation-delay: 0.4s;
+}
+
+@keyframes sendingPulse {
+    0%, 80%, 100% {
+        transform: scale(0.8);
+        opacity: 0.5;
+    }
+    40% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+/* Success animation */
+.submit-btn.success {
+    background: linear-gradient(135deg, #00ff88, #00cc6a);
+    animation: successPulse 0.6s ease-in-out;
+}
+
+@keyframes successPulse {
+    0% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.05);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+/* Error animation */
+.submit-btn.error {
+    background: linear-gradient(135deg, #ff6b6b, #ff4757);
+    animation: errorShake 0.6s ease-in-out;
+}
+
+@keyframes errorShake {
+    0%, 100% {
+        transform: translateX(0);
+    }
+    25% {
+        transform: translateX(-5px);
+    }
+    75% {
+        transform: translateX(5px);
+    }
+}
+
+/* Form overlay during sending */
+.form-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(31, 36, 45, 0.8);
+    backdrop-filter: blur(5px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+    border-radius: 15px;
+    z-index: 10;
+}
+
+.form-overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.overlay-content {
+    text-align: center;
+    color: white;
+}
+
+.overlay-spinner {
+    width: 40px;
+    height: 40px;
+    border: 3px solid rgba(0, 255, 255, 0.3);
+    border-top: 3px solid #00ffff;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin: 0 auto 15px;
+}
+
+.overlay-text {
+    font-size: 16px;
+    font-weight: 500;
+    margin: 0;
+}
+
+/* Message sent success animation */
+.message-sent-animation {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0.8);
+    background: linear-gradient(135deg, #00ff88, #00cc6a);
+    color: white;
+    padding: 20px 30px;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0, 255, 136, 0.3);
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    z-index: 1000;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+.message-sent-animation.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translate(-50%, -50%) scale(1);
+}
+
+.sent-icon {
+    font-size: 24px;
+    animation: sentIconBounce 0.6s ease-in-out;
+}
+
+@keyframes sentIconBounce {
+    0% {
+        transform: scale(0);
+    }
+    50% {
+        transform: scale(1.2);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+.sent-text h3 {
+    margin: 0 0 5px 0;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.sent-text p {
+    margin: 0;
+    font-size: 14px;
+    opacity: 0.9;
+}
+
 /* Professional Success Notification */
 .success-notification {
     position: fixed;

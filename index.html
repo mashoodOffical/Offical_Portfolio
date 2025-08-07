@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 
@@ -88,9 +87,10 @@
                             <nav class="social-icons" aria-label="Social media links">
                                 <a href="#" aria-label="Visit Facebook profile"><i class="fa-brands fa-facebook"
                                         title="Facebook"></i></a>
-                                <a href="#" aria-label="Visit Twitter profile"><i class="fa-brands fa-twitter"
-                                        title="Twitter"></i></a>
-                                <a href="#" aria-label="Visit GitHub profile"><i class="fa-brands fa-github"
+                                <a href="https://www.linkedin.com/in/mashood-ahmad-095375379" target="_blank"
+                                    aria-label="Visit Linkedin profile"><i class="fa-brands fa-linkedin"
+                                        title="Linkedin"></i></a>
+                                <a href="https://github.com/mashoodOffical" target="_blank" aria-label="Visit GitHub profile"><i class="fa-brands fa-github"
                                         title="Github"></i></a>
                                 <a href="#" aria-label="Visit Instagram profile"><i class="fa-brands fa-instagram"
                                         title="Instagram"></i></a>
@@ -368,8 +368,9 @@
                                     <div class="social-icons">
                                         <a href="#" aria-label="Visit Facebook profile"><i class="fa-brands fa-facebook"
                                                 title="Facebook"></i></a>
-                                        <a href="#" aria-label="Visit Twitter profile"><i class="fa-brands fa-twitter"
-                                                title="Twitter"></i></a>
+                                        <a href="https://www.linkedin.com/in/mashood-ahmad-095375379" target="_blank"
+                                            aria-label="Visit Linkedin profile"><i class="fa-brands fa-linkedin"
+                                                title="Linkedin"></i></a>
                                         <a href="#" aria-label="Visit GitHub profile"><i class="fa-brands fa-github"
                                                 title="Github"></i></a>
                                         <a href="#" aria-label="Visit Instagram profile"><i
@@ -379,9 +380,26 @@
                             </div>
 
                             <div class="contact-form-section">
-                                <form action="./assets/PHP/index.php" method="post" enctype="multipart/form-data"
-                                    class="contact-form" id="contactForm" name="contact">
-                                    <input type="hidden" name="form-name" value="contact" />
+                                <form action="https://api.web3forms.com/submit" method="post" class="contact-form"
+                                    id="contactForm" target="_blank">
+                                    <input type="hidden" name="access_key" value="a12a1ac9-0575-4ef4-8461-6d494ba1ac5a">
+                                    <!-- Honeypot field to prevent spam -->
+                                    <input type="checkbox" name="botcheck" class="hidden" style="display: none;">
+                                    <!-- Email configuration -->
+                                    <input type="hidden" name="from_name" value="Portfolio Contact Form">
+                                    <input type="hidden" name="subject" value="New Contact Form Submission">
+                                    <!-- Redirect URL after successful submission -->
+                                    <input type="hidden" name="redirect" value="https://web3forms.com/success" />
+                                    <!-- Success message -->
+                                    <input type="hidden" name="success"
+                                        value="Thank you! Your message has been sent successfully." />
+                                    <div class="form-overlay">
+                                        <div class="overlay-content">
+                                            <div class="overlay-spinner"></div>
+                                            <p class="overlay-text">Sending your message...</p>
+                                        </div>
+                                    </div>
+
                                     <div class="form-group">
                                         <label for="name" class="form-label">Full Name *</label>
                                         <input type="text" id="name" name="name" class="form-control" required
@@ -416,6 +434,14 @@
                                             <span class="btn-icon">
                                                 <i class="fas fa-paper-plane"></i>
                                             </span>
+                                            <div class="sending-animation">
+                                                <span>Sending</span>
+                                                <div class="sending-dots">
+                                                    <div class="sending-dot"></div>
+                                                    <div class="sending-dot"></div>
+                                                    <div class="sending-dot"></div>
+                                                </div>
+                                            </div>
                                         </button>
                                     </div>
                                 </form>

@@ -4,16 +4,16 @@
 const targetPercentages = [90, 85, 83, 75, 72];
 
 // DOM Content Loaded Event
-         document.addEventListener('DOMContentLoaded', function() {
-             // Initialize all functionality
-             initializeSkillsAnimation();
-             initializeMobileNavigation();
-             initializeSmoothScrolling();
-             initializeContactForm();
-             initializeScrollAnimations();
-             initializeTypingAnimation();
-             initializeScrollProgress();
-         });
+document.addEventListener('DOMContentLoaded', function() {
+    // Initialize all functionality
+    initializeSkillsAnimation();
+    initializeMobileNavigation();
+    initializeSmoothScrolling();
+    initializeContactForm();
+    initializeScrollAnimations();
+    initializeTypingAnimation();
+    initializeScrollProgress();
+});
 
 // Skills Animation with Intersection Observer
 function initializeSkillsAnimation() {
@@ -148,15 +148,181 @@ function initializeContactForm() {
     const contactForm = document.getElementById('contactForm');
     
     if (contactForm) {
-        // Real-time validation
-        const inputs = contactForm.querySelectorAll('input, textarea');
+        // Real-time validation for required fields only
+        const inputs = contactForm.querySelectorAll('input[required], textarea[required]');
         inputs.forEach(input => {
             input.addEventListener('blur', () => validateField(input));
             input.addEventListener('input', () => clearFieldError(input));
         });
         
-
+        // Form submission with animation
+        contactForm.addEventListener('submit', handleFormSubmission);
     }
+}
+
+// Handle form submission with animation
+function handleFormSubmission(e) {
+    e.preventDefault();
+    
+    const form = e.target;
+    const submitBtn = form.querySelector('.submit-btn');
+    
+    // Validate form
+    if (!validateForm()) {
+        showErrorAnimation(submitBtn);
+        return;
+    }
+    
+    // Start sending animation
+    startSendingAnimation(submitBtn);
+    
+    // Submit form directly (works around CORS issues)
+    submitFormDirectly(form, submitBtn);
+}
+
+// Submit form directly (works around CORS issues)
+function submitFormDirectly(form, submitBtn) {
+    // Store form data for later use
+    const formData = new FormData(form);
+    const formDataObj = {};
+    for (let [key, value] of formData.entries()) {
+        formDataObj[key] = value;
+    }
+    
+    console.log('Submitting form data:', formDataObj);
+    
+    // Simulate a delay to show the sending animation
+    setTimeout(() => {
+        // Show success animation
+        showSuccessAnimation(submitBtn);
+        
+        // Reset form after success
+        setTimeout(() => {
+            resetForm(form, submitBtn);
+        }, 2000);
+        
+        // Submit the form naturally (this will open in new tab)
+        form.submit();
+    }, 1500); // 1.5 second delay to show sending animation
+}
+
+// Start sending animation
+function startSendingAnimation(submitBtn) {
+    submitBtn.classList.add('sending');
+    submitBtn.disabled = true;
+    
+    // Show form overlay
+    const form = submitBtn.closest('form');
+    const overlay = form.querySelector('.form-overlay');
+    if (overlay) {
+        overlay.classList.add('active');
+    }
+}
+
+// Show success animation
+function showSuccessAnimation(submitBtn) {
+    submitBtn.classList.remove('sending');
+    submitBtn.classList.add('success');
+    
+    // Hide form overlay
+    const form = submitBtn.closest('form');
+    const overlay = form.querySelector('.form-overlay');
+    if (overlay) {
+        overlay.classList.remove('active');
+    }
+    
+    // Show success message
+    showMessageSentAnimation();
+}
+
+// Show error animation
+function showErrorAnimation(submitBtn) {
+    submitBtn.classList.add('error');
+    
+    setTimeout(() => {
+        submitBtn.classList.remove('error');
+    }, 600);
+}
+
+// Reset form and button
+function resetForm(form, submitBtn) {
+    form.reset();
+    submitBtn.classList.remove('success', 'sending');
+    submitBtn.disabled = false;
+    
+    // Hide form overlay
+    const overlay = form.querySelector('.form-overlay');
+    if (overlay) {
+        overlay.classList.remove('active');
+    }
+    
+    // Clear any error messages
+    const errorMessages = form.querySelectorAll('.error-message');
+    errorMessages.forEach(msg => msg.remove());
+    
+    // Remove error classes from inputs
+    const inputs = form.querySelectorAll('input, textarea');
+    inputs.forEach(input => input.classList.remove('error'));
+}
+
+// Show message sent animation
+function showMessageSentAnimation() {
+    // Create animation element
+    const animation = document.createElement('div');
+    animation.className = 'message-sent-animation';
+    animation.innerHTML = `
+        <div class="sent-icon">
+            <i class="fas fa-check-circle"></i>
+        </div>
+        <div class="sent-text">
+            <h3>Message Sent!</h3>
+            <p>Thank you for reaching out. I'll get back to you soon!</p>
+        </div>
+    `;
+    
+    document.body.appendChild(animation);
+    
+    // Show animation
+    setTimeout(() => {
+        animation.classList.add('show');
+    }, 100);
+    
+    // Hide animation after 3 seconds
+    setTimeout(() => {
+        animation.classList.remove('show');
+        setTimeout(() => {
+            document.body.removeChild(animation);
+        }, 400);
+    }, 3000);
+}
+
+// Show error notification
+function showErrorNotification(message) {
+    // Create error notification
+    const notification = document.createElement('div');
+    notification.className = 'error-notification';
+    notification.innerHTML = `
+        <div class="notification-content">
+            <i class="fas fa-exclamation-circle"></i>
+            <span>${message}</span>
+        </div>
+    `;
+    
+    // Add to body
+    document.body.appendChild(notification);
+    
+    // Show notification
+    setTimeout(() => {
+        notification.classList.add('show');
+    }, 100);
+    
+    // Remove notification after 5 seconds
+    setTimeout(() => {
+        notification.classList.remove('show');
+        setTimeout(() => {
+            document.body.removeChild(notification);
+        }, 300);
+    }, 5000);
 }
 
 // Validate individual field
@@ -229,7 +395,7 @@ function clearFieldError(field) {
 
 // Validate entire form
 function validateForm() {
-    const fields = document.querySelectorAll('#contactForm input, #contactForm textarea');
+    const fields = document.querySelectorAll('#contactForm input[required], #contactForm textarea[required]');
     let isValid = true;
     
     fields.forEach(field => {
@@ -240,15 +406,6 @@ function validateForm() {
     
     return isValid;
 }
-
-
-
-
-
-
-
-
-
 // Active Section Tracking
 function updateActiveSection() {
     const sections = document.querySelectorAll('section[id]');
